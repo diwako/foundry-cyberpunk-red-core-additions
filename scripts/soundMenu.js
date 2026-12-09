@@ -9,7 +9,7 @@ export class SoundMenu extends FormApplication {
     return mergeObject(super.defaultOptions, {
       id: "diwako-cpred-additions-sounds-menu",
       title: game.i18n.localize(
-        "diwako-cpred-additions.settings.sound-select.name"
+        "diwako-cpred-additions.settings.sound-select.name",
       ),
       template: `modules/diwako-cpred-additions/templates/soundmenu.html`,
       classes: ["sheet"],
@@ -25,7 +25,7 @@ export class SoundMenu extends FormApplication {
     const data = super.getData().object;
     const moduleData = game.settings.get(
       Constants.MODULE_NAME,
-      "configured-sounds"
+      "configured-sounds",
     );
     data.userSounds = moduleData;
     return data;
@@ -36,12 +36,12 @@ export class SoundMenu extends FormApplication {
     html
       .find("th a .fa-trash")
       .click((ev) =>
-        ev.target.parentElement.parentElement.parentElement.remove()
+        ev.target.parentElement.parentElement.parentElement.remove(),
       );
 
     html.find(".add-row").click((ev) => {
       let target = ev.currentTarget;
-      new FilePicker({
+      new FilePicker.implementation({
         type: "audio",
         current: target.getAttribute("src"),
         callback: (path) => {
@@ -50,7 +50,7 @@ export class SoundMenu extends FormApplication {
         },
         top: this.position.top + 40,
         left: this.position.left + 10,
-      }).browse(target.getAttribute("src"));
+      }).browse();
     });
 
     html.find("#save-hit-sounds").click((ev) => {
@@ -70,13 +70,13 @@ export class SoundMenu extends FormApplication {
       `<tr>
         <th><input type="text" class="diw-audiopath" value="${path}" readonly/></th>
         <th><a><i class="fa-solid fa-trash"></i></a></th>
-      </tr>`
+      </tr>`,
     );
     new_row.insertBefore(target);
     new_row
       .find("a .fa-trash")
       .click((ev) =>
-        ev.target.parentElement.parentElement.parentElement.remove()
+        ev.target.parentElement.parentElement.parentElement.remove(),
       );
   }
 }

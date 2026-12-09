@@ -6,10 +6,10 @@ export class ItemPiles {
     if (game.modules.get("item-piles")?.active) {
       game.settings.register(Constants.MODULE_NAME, "itemPilesHandling", {
         name: game.i18n.localize(
-          "diwako-cpred-additions.settings.itemPilesHandling.name"
+          "diwako-cpred-additions.settings.itemPilesHandling.name",
         ),
         hint: game.i18n.localize(
-          "diwako-cpred-additions.settings.itemPilesHandling.hint"
+          "diwako-cpred-additions.settings.itemPilesHandling.hint",
         ),
         scope: "world",
         config: true,
@@ -26,7 +26,7 @@ export class ItemPiles {
           `item-piles-${hookname}`,
           async function (source, _, itemData) {
             handleItemPilesInteraction(source, itemData);
-          }
+          },
         );
       });
     }
@@ -91,7 +91,7 @@ async function handleItemPilesInteraction(source, itemData) {
       },
       5 * 1000,
       source,
-      itemsToDelete
+      itemsToDelete,
     );
   }
 }

@@ -13,8 +13,8 @@ Hooks.on("createChatMessage", async function (message) {
   DIV.innerHTML = message.content;
   const isAttack = DIV.querySelector(
     `[data-tooltip='${game.i18n.localize(
-      "CPR.actorSheets.commonActions.rollDamage"
-    )}']`
+      "CPR.actorSheets.commonActions.rollDamage",
+    )}']`,
   );
 
   const data = DIV.querySelector("[data-action=rollDamage]")?.dataset;
@@ -22,21 +22,32 @@ Hooks.on("createChatMessage", async function (message) {
     return;
   }
 
-  const isFail = DIV.querySelector(".d10")
-    .getAttribute("src")
-    .includes("d10_1_fail.svg");
+  let isFail = false;
+  // v12
+  let doc = DIV.querySelector(".d10").getAttribute("src");
+  if (doc) {
+    isFail = doc.includes("d10_1_fail.svg");
+  } else {
+    doc = DIV.querySelector("li.roll.cprdie.d10.min");
+    if (doc) {
+      isFail = true;
+    }
+  }
   if (!isFail) return;
 
   let token =
     message.speaker?.token ||
     canvas.scene.tokens.get(data.tokenId) ||
     canvas.scene.tokens.getName(message.speaker?.alias);
+  if (token && typeof token == "string") {
+    token = canvas.scene.tokens.get(token);
+  }
   const actor = token?.actor ?? game.actors.get(data.actorId);
   const item = actor?.items?.get(data.itemId);
 
   if (!token || !actor || !item) {
     console.log(
-      `diwako-cpred-additions ===== Token missing: ${!token} | Actor missing: ${!actor} | Item missing: ${!item}`
+      `diwako-cpred-additions ===== Token missing: ${!token} | Actor missing: ${!actor} | Item missing: ${!item}`,
     );
     return;
   }
@@ -48,7 +59,7 @@ Hooks.on("createChatMessage", async function (message) {
     itemName.includes(
       game.i18n
         .localize("diwako-cpred-additions.poor-weapon-check.word-indicator")
-        .toLowerCase()
+        .toLowerCase(),
     );
   if (!isPoorWeapon) return;
 
@@ -69,7 +80,7 @@ Hooks.on("createChatMessage", async function (message) {
       break;
     default:
       console.log(
-        `diwako-cpred-additions ===== Unknown critFailEffect: ${item.system.critFailEffect} | Item: ${item.name} | Token: ${token.name}`
+        `diwako-cpred-additions ===== Unknown critFailEffect: ${item.system.critFailEffect} | Item: ${item.name} | Token: ${token.name}`,
       );
       return;
   }
@@ -83,11 +94,11 @@ Hooks.on("createChatMessage", async function (message) {
       speaker: message.speaker,
       content: `<div class="cpr-block" style="padding:10px;display:block">${game.i18n.format(
         stringKey,
-        messageReplaceMap
+        messageReplaceMap,
       )}</div>`,
       type: message.type,
       whisper: message.whisper,
     },
-    { chatBubble: false }
+    { chatBubble: false },
   );
 });

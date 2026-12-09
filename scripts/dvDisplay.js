@@ -22,7 +22,7 @@ export class DvDisplay {
     let num = 0;
     const showWeaponNames = game.settings.get(
       Constants.MODULE_NAME,
-      "showWeaponNamesInDvDisplay"
+      "showWeaponNamesInDvDisplay",
     );
 
     for (const obj of token.actor.items) {
@@ -58,7 +58,7 @@ export class DvDisplay {
               const newText = generateDisplayText(
                 upgradeDocument,
                 showWeaponNames,
-                dv
+                dv,
               );
               if (newText === "") continue;
               num++;
@@ -83,7 +83,7 @@ export class DvDisplay {
     if (num === 0) return;
     let position = game.settings.get(
       Constants.MODULE_NAME,
-      "dvDisplayPosition"
+      "dvDisplayPosition",
     );
 
     this.dvDisplay?.removeChildren()?.forEach((display) => display.destroy());
@@ -118,7 +118,7 @@ function generateDisplayText(item, showWeaponNames, dv, autofire = false) {
   let duplicateCheckValue = item.name;
   if (showWeaponNames === false) {
     name = game.i18n.localize(
-      Constants.WEAPON_TYPE_LIST[item.system.weaponType]
+      Constants.WEAPON_TYPE_LIST[item.system.weaponType],
     );
     duplicateCheckValue = item.system.weaponType;
   }

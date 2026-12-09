@@ -35,7 +35,7 @@ export class Cover {
   static async CreateCover() {
     if (!game.user.isGM) {
       ui.notifications.error(
-        game.i18n.localize("diwako-cpred-additions.cover.only-gm")
+        game.i18n.localize("diwako-cpred-additions.cover.only-gm"),
       );
       return;
     }
@@ -48,7 +48,7 @@ export class Cover {
     };
     const template = await renderTemplate(
       "modules/diwako-cpred-additions/templates/createcover.html",
-      data
+      data,
     );
     new Dialog({
       title: game.i18n.localize("diwako-cpred-additions.cover.dialog.title"),
@@ -76,10 +76,10 @@ function createMaterial(id, hp, thin) {
     value: `${id}_${thin ? "thin" : "thick"}`,
     name: game.i18n.format("diwako-cpred-additions.cover.materials.display", {
       material: game.i18n.localize(
-        `diwako-cpred-additions.cover.materials.${id}`
+        `diwako-cpred-additions.cover.materials.${id}`,
       ),
       thickness: game.i18n.localize(
-        `diwako-cpred-additions.cover.materials.${thin ? "thin" : "thick"}`
+        `diwako-cpred-additions.cover.materials.${thin ? "thin" : "thick"}`,
       ),
     }),
     hp: hp,
@@ -111,7 +111,7 @@ async function extractData(html) {
 
   if (hp <= 0) {
     ui.notifications.error(
-      game.i18n.localize("diwako-cpred-additions.cover.zero-hp-no-cover")
+      game.i18n.localize("diwako-cpred-additions.cover.zero-hp-no-cover"),
     );
     return;
   }
@@ -134,7 +134,7 @@ async function getPosition(height, width) {
   if (window.Portal) {
     let location = await new Portal()
       .texture(
-        `systems/${game.system.id}/icons/compendium/armor/bullet_proof_shield.svg`
+        `systems/${game.system.id}/icons/compendium/armor/bullet_proof_shield.svg`,
       )
       .size(Math.max(height, width) * 2)
       .pick();
@@ -153,7 +153,7 @@ async function getPosition(height, width) {
 
 async function getActor() {
   let actor = game.actors.get(
-    game.settings.get(Constants.MODULE_NAME, "coverActorId")
+    game.settings.get(Constants.MODULE_NAME, "coverActorId"),
   );
 
   if (!actor) {
@@ -165,7 +165,7 @@ async function getActor() {
 
 async function createActor() {
   const name = game.i18n.localize(
-    "diwako-cpred-additions.cover.default-actor-name"
+    "diwako-cpred-additions.cover.default-actor-name",
   );
   const actorData = {
     name: name,
@@ -181,7 +181,7 @@ async function createActor() {
   await actor.setFlag(
     "core",
     "sheetClass",
-    `${game.system.id}.CPRMookActorSheet`
+    `${game.system.id}.CPRMookActorSheet`,
   );
   await actor.setFlag(game.system.id, "isCover", true);
 
@@ -237,7 +237,7 @@ async function createActor() {
   ui.notifications.notify(
     game.i18n.format("diwako-cpred-additions.cover.created-actor", {
       "actor-name": name,
-    })
+    }),
   );
 
   return actor;

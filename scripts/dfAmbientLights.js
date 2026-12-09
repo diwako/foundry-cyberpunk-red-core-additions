@@ -9,10 +9,10 @@ export class DFAmbientLightsAndAA {
     ) {
       game.settings.register(Constants.MODULE_NAME, "dfAmbientLights-enable", {
         name: game.i18n.localize(
-          "diwako-cpred-additions.settings.dfAmbientLights-enable.name"
+          "diwako-cpred-additions.settings.dfAmbientLights-enable.name",
         ),
         hint: game.i18n.localize(
-          "diwako-cpred-additions.settings.dfAmbientLights-enable.hint"
+          "diwako-cpred-additions.settings.dfAmbientLights-enable.hint",
         ),
         scope: "world",
         config: true,
@@ -35,7 +35,7 @@ async function onWorkflowStart(clonedData, animationData) {
       clonedData.recheckAnimation = true;
       if (
         ["arrow", "paintball", "grenade"].find(
-          (e) => e == foundAmmoItem.system.variety
+          (e) => e == foundAmmoItem.system.variety,
         )
       ) {
         // no flashes for grenades or other non-bullet ammo
@@ -175,6 +175,6 @@ async function onWorkflowStart(clonedData, animationData) {
       canvas.scene.deleteEmbeddedDocuments("AmbientLight", [id]);
     },
     delay + repeatDelay * repeat + 2000 + addedDelay,
-    light._id
+    light._id,
   );
 }

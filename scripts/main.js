@@ -6,7 +6,7 @@ import { Cover } from "./cover.js";
 import { PoorWeaponCheck } from "./poorWeaponCheck.js";
 import { DFAmbientLightsAndAA } from "./dfAmbientLights.js";
 import { ItemPiles } from "./itemPiles.js";
-import { Template } from './template.js';
+import { Template } from "./template.js";
 
 console.log("diwako-cpred-additions start");
 Hooks.once("init", function () {
@@ -14,7 +14,7 @@ Hooks.once("init", function () {
     Constants.MODULE_NAME,
     "Token.prototype.draw",
     DvDisplay.registerWrapper,
-    "WRAPPER"
+    "WRAPPER",
   );
   Token.prototype.showDVDisplay = DvDisplay.show;
   Token.prototype.clearDVDisplay = DvDisplay.clear;
@@ -45,8 +45,8 @@ Hooks.on("createChatMessage", async function (message) {
   DIV.innerHTML = message.content;
   const isAttack = DIV.querySelector(
     `[data-tooltip='${game.i18n.localize(
-      "CPR.actorSheets.commonActions.rollDamage"
-    )}']`
+      "CPR.actorSheets.commonActions.rollDamage",
+    )}']`,
   );
   const data = DIV.querySelector("[data-action=rollDamage]")?.dataset;
   if (!isAttack || !data) {
@@ -54,7 +54,7 @@ Hooks.on("createChatMessage", async function (message) {
   }
   // console.log(message);
   const attackType = DIV.querySelector(
-    "div.rollcard-subtitle-center.text-small"
+    "div.rollcard-subtitle-center.text-small",
   ).innerHTML.trim();
   if (attackType == `${game.i18n.localize("CPR.rolls.suppressiveFire")}`)
     return;
@@ -69,10 +69,15 @@ Hooks.on("createChatMessage", async function (message) {
     canvas.scene.tokens.get(data.tokenId) ||
     canvas.scene.tokens.getName(message.speaker?.alias);
   const actor = token?.actor ?? game.actors.get(data.actorId);
+
+  if (token && typeof token == "string") {
+    token = canvas.scene.tokens.get(token);
+  }
+
   // fourth pass trying to get the token
   if (actor && !token) {
     console.log(
-      `diwako-cpred-additions ===== Fourth token look up fallback! Alias: ${message.speaker?.alias} | Actor ${actor.name}`
+      `diwako-cpred-additions ===== Fourth token look up fallback! Alias: ${message.speaker?.alias} | Actor ${actor.name}`,
     );
     token = canvas.scene.tokens.getName(actor.prototypeToken.name);
   }
@@ -80,19 +85,19 @@ Hooks.on("createChatMessage", async function (message) {
 
   if (!token || !actor || !item) {
     console.log(
-      `diwako-cpred-additions ===== Token missing: ${!token} | Actor missing: ${!actor} | Item missing: ${!item}`
+      `diwako-cpred-additions ===== Token missing: ${!token} | Actor missing: ${!actor} | Item missing: ${!item}`,
     );
     return;
   }
 
   const attackRoll = parseInt(
     DIV.querySelector("span.clickable[data-action='toggleVisibility']")
-      .innerHTML
+      .innerHTML,
   );
   let dvTable = item.system?.dvTable;
   if (!dvTable || dvTable === "") {
     console.log(
-      `diwako-cpred-additions ===== Weapon has no DV table assigned!`
+      `diwako-cpred-additions ===== Weapon has no DV table assigned!`,
     );
     return;
   }
@@ -123,12 +128,12 @@ Hooks.on("createChatMessage", async function (message) {
     if (targetActor.system.stats.ref.value >= 8) {
       chatMessage = game.i18n.format(
         "diwako-cpred-additions.message.missed.evade",
-        messageReplaceMap
+        messageReplaceMap,
       );
     } else {
       chatMessage = game.i18n.format(
         "diwako-cpred-additions.message.missed.normal",
-        messageReplaceMap
+        messageReplaceMap,
       );
     }
     if (
@@ -157,12 +162,12 @@ Hooks.on("createChatMessage", async function (message) {
     if (targetActor.system.stats.ref.value >= 8) {
       chatMessage = game.i18n.format(
         "diwako-cpred-additions.message.hit.evade",
-        messageReplaceMap
+        messageReplaceMap,
       );
     } else {
       chatMessage = game.i18n.format(
         "diwako-cpred-additions.message.hit.normal",
-        messageReplaceMap
+        messageReplaceMap,
       );
     }
 
@@ -172,7 +177,7 @@ Hooks.on("createChatMessage", async function (message) {
       if (game.settings.get(Constants.MODULE_NAME, "hit-sounds")) {
         const sounds = game.settings.get(
           Constants.MODULE_NAME,
-          "configured-sounds"
+          "configured-sounds",
         );
         if (sounds.length > 0) {
           const soundFile = sounds[Math.floor(Math.random() * sounds.length)];
@@ -186,7 +191,10 @@ Hooks.on("createChatMessage", async function (message) {
       }
       // blood effect
       if (game.settings.get(Constants.MODULE_NAME, "hit-animations")) {
-        const filePath = game.settings.get(Constants.MODULE_NAME, "jb2a-patreon")
+        const filePath = game.settings.get(
+          Constants.MODULE_NAME,
+          "jb2a-patreon",
+        )
           ? "modules/jb2a_patreon/Library/Generic/Weapon_Attacks/Melee/DmgBludgeoning_01_Regular_Yellow_2Handed_800x600.webm"
           : "modules/JB2A_DnD5e/Library/Generic/Impact/Impact_07_Regular_Orange_400x400.webm";
         let angle =
@@ -219,7 +227,7 @@ Hooks.on("createChatMessage", async function (message) {
       type: message.type,
       whisper: message.whisper,
     },
-    { chatBubble: false }
+    { chatBubble: false },
   );
 });
 
