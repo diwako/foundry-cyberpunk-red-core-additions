@@ -17,7 +17,7 @@ export class Template {
       position = location;
     } else {
       ui.notifications.error(
-        game.i18n.localize("diwako-cpred-additions.template.portal-missing")
+        game.i18n.localize("diwako-cpred-additions.template.portal-missing"),
       );
       return;
     }

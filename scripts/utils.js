@@ -16,7 +16,7 @@ export class Utils {
         // after that try to get it from the default compendium packs
         const compendium = game.settings.get(
           game.system.id,
-          "dvRollTableCompendium"
+          "dvRollTableCompendium",
         );
         const pack =
           game.packs.get(compendium) || // what is configured in the system
@@ -25,7 +25,7 @@ export class Utils {
         const tableId = pack.index.getName(dvTable)?._id;
         if (!tableId) {
           console.log(
-            `diwako-cpred-additions ===== No compendium (${pack.metadata.id} | ${pack.metadata.label}) table found => ${dvTable}`
+            `diwako-cpred-additions ===== No compendium (${pack.metadata.id} | ${pack.metadata.label}) table found => ${dvTable}`,
           );
           return -1;
         }
@@ -40,7 +40,7 @@ export class Utils {
       const draw = await cachedData.table.getResultsForRoll(dist);
       if (!draw || draw.length === 0) {
         console.log(
-          `diwako-cpred-additions ===== Could not draw from compendium table => ${cachedData.table.name}`
+          `diwako-cpred-additions ===== Could not draw from compendium table => ${cachedData.table.name}`,
         );
         return -1;
       }
