@@ -45,7 +45,7 @@ export class Utils {
         return -1;
       }
 
-      dv = parseInt(draw[0].text);
+      dv = parseInt(draw[0].description);
       cachedData.dvs.set(dist, dv);
     }
     return dv;
