@@ -5,14 +5,27 @@ export class Utils {
     if (target.document) target = target.document;
 
     let result = 0;
-    const dist = canvas.grid.measurePath([
-      token.getCenterPoint(),
-      target.getCenterPoint(),
-    ]);
-    if (token.elevation == target.elevation) {
-      result = dist.cost || dist.distance;
+    if (typeof token.getCenterPoint === "function") {
+      // v13+ (hopefully)
+      const dist = canvas.grid.measurePath([
+        token.getCenterPoint(),
+        target.getCenterPoint(),
+      ]);
+      result =
+        token.elevation == target.elevation
+          ? dist.cost || dist.distance
+          : dist.euclidean;
     } else {
-      result = dist.euclidean;
+      // v12
+      const dist = canvas.grid.measurePath([
+        token.object.center,
+        target.object.center,
+      ]);
+      const elevationDiff = Math.abs(token.elevation - target.elevation);
+      result =
+        elevationDiff === 0
+          ? dist.cost || dist.distance
+          : Math.hypot(dist.euclidean, elevationDiff);
     }
 
     return Math.floor(result);
