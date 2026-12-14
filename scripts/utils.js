@@ -2,9 +2,20 @@ const DV_CACHE = new Map();
 export class Utils {
   static getDistance(token, target) {
     if (token.document) token = token.document;
-    const a = canvas.grid.measurePath([token, target]).cost; // this could also be `distance`, but I don't know the difference yet.
-    const b = token.elevation - target.document.elevation;
-    return Math.round(Math.sqrt(a * a + b * b));
+    if (target.document) target = target.document;
+
+    let result = 0;
+    const dist = canvas.grid.measurePath([
+      token.getCenterPoint(),
+      target.getCenterPoint(),
+    ]);
+    if (token.elevation == target.elevation) {
+      result = dist.cost || dist.distance;
+    } else {
+      result = dist.euclidean;
+    }
+
+    return Math.floor(result);
   }
 
   static async getDV(dvTable, dist) {
