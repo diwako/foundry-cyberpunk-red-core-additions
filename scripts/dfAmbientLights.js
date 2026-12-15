@@ -21,6 +21,10 @@ export class DFAmbientLightsAndAA {
       });
 
       Hooks.on("AutomatedAnimations-WorkflowStart", onWorkflowStart);
+      game.socket.on(`module.${Constants.MODULE_NAME}`, (msg) => {
+        if (msg?.type === "createMuzzleFlash" && Utils.isResponsibleGM())
+          createMuzzleFlash(msg.lightData, msg.lifetime);
+      });
     }
   }
 }
@@ -44,10 +48,7 @@ async function onWorkflowStart(clonedData, animationData) {
     }
   }
 
-  if (
-    !Utils.isResponsibleGM() ||
-    !game.settings.get(Constants.MODULE_NAME, "dfAmbientLights-enable")
-  )
+  if (!game.settings.get(Constants.MODULE_NAME, "dfAmbientLights-enable"))
     return;
   const addedDelay = 100; // web delay
   // console.log({ clonedData, animationData });
@@ -145,36 +146,41 @@ async function onWorkflowStart(clonedData, animationData) {
   }
   keyFrames.push(_addKeyFrame(delay + repeatDelay * repeat + 10000, false));
 
-  const [light] = await canvas.scene.createEmbeddedDocuments("AmbientLight", [
-    {
-      x: token.x + canvas.grid.size / 2,
-      y: token.y + canvas.grid.size / 2,
-      rotation: rotation,
-      config: {
-        color: "#943400", // todo dynamic color
-        dim: 20,
-        bright: 20,
-        luminosity: 0.5,
-        angle: 270,
-        attenuation: 1,
-      },
-      flags: {
-        ["df-active-lights"]: {
-          anims: {
-            bounce: false,
-            offset: 0,
-            keys: keyFrames,
-          },
-        },
+  const lightData = {
+    x: token.x + canvas.grid.size / 2,
+    y: token.y + canvas.grid.size / 2,
+    rotation: rotation,
+    config: {
+      color: "#943400", // todo dynamic color
+      dim: 20,
+      bright: 20,
+      luminosity: 0.5,
+      angle: 270,
+      attenuation: 1,
+    },
+    flags: {
+      ["df-active-lights"]: {
+        anims: { bounce: false, offset: 0, keys: keyFrames },
       },
     },
-  ]);
+  };
+  const lifetime = delay + repeatDelay * repeat + 2000 + addedDelay;
 
+  if (Utils.isResponsibleGM()) createMuzzleFlash(lightData, lifetime);
+  else
+    game.socket.emit(`module.${Constants.MODULE_NAME}`, {
+      type: "createMuzzleFlash",
+      lightData,
+      lifetime,
+    });
+}
+
+async function createMuzzleFlash(lightData, lifetime) {
+  const [light] = await canvas.scene.createEmbeddedDocuments("AmbientLight", [
+    lightData,
+  ]);
   setTimeout(
-    function (id) {
-      canvas.scene.deleteEmbeddedDocuments("AmbientLight", [id]);
-    },
-    delay + repeatDelay * repeat + 2000 + addedDelay,
-    light._id,
+    () => canvas.scene.deleteEmbeddedDocuments("AmbientLight", [light.id]),
+    lifetime,
   );
 }
