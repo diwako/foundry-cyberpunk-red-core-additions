@@ -47,10 +47,6 @@
         "name": "マズルフラッシュアニメーションを表示",
         "hint": "\"DF Active Lights\" モジュールと \"Automated Animations\" モジュールが必要です。Automated Animations モジュールで光源を周囲に配置することでマズルフラッシュを表現します。 光源は自動的に削除されます。"
       },
-      "itemPilesHandling": {
-        "name": "Item Piles 連携",
-        "hint": "Item Piles モジュールと連携してアイテム関連の拡張機能を有効にします。 アイテムを自動的に処理、削除、追加します。 削除には時間がかかることがあります。"
-      },
       "submit": "適用",
       "add-sound": "サウンドを追加"
     },
