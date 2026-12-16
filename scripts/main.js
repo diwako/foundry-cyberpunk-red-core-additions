@@ -122,6 +122,9 @@ Hooks.on("createChatMessage", async function (message) {
   let chatMessage = "";
   let backgroundColor = "var(--cpr-text-chat-failure, #b90202ff)";
   let targetActor = target.document?._actor || target.document?.actor;
+
+  await Utils.waitForDiceSoNice(message);
+
   if (dv >= attackRoll) {
     if (targetActor.system.stats.ref.value >= 8) {
       chatMessage = game.i18n.format(

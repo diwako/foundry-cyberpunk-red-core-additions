@@ -80,4 +80,12 @@ export class Utils {
     let activeGMs = game.users.filter((u) => u.active && u.isGM);
     return activeGMs.length > 0 && activeGMs[0]._id === game.user._id;
   }
+
+  static async waitForDiceSoNice(message) {
+    // Dice So Nice flags the message in its own createChatMessage hook; let that run first
+    await null;
+    if (game.dice3d && message._dice3danimating) {
+      await game.dice3d.waitFor3DAnimationByMessageID(message.id);
+    }
+  }
 }
