@@ -1,6 +1,10 @@
 {
   "diwako-cpred-additions": {
     "settings": {
+      "does-it-hit": {
+        "name": "Chat messages if an attack hits",
+        "hint": "Enable the 'does it hit' feature, which shows if a ranged attack beats the required DV"
+      },
       "hit-animations": {
         "name": "Show hit or miss animations",
         "hint": "Requires Sequencer and JB2A animations! Enable or disable hit or miss animations. Disable if you do not have the JB2A patreon module or Sequencer loaded!"

@@ -4,6 +4,19 @@ import { Constants } from "./constants.js";
 export class Config {
   static registerSettings() {
     console.log("diwako-cpred-additions settings start");
+    game.settings.register(Constants.MODULE_NAME, "does-it-hit", {
+      name: game.i18n.localize(
+        "diwako-cpred-additions.settings.does-it-hit.name",
+      ),
+      hint: game.i18n.localize(
+        "diwako-cpred-additions.settings.does-it-hit.hint",
+      ),
+      scope: "world",
+      config: true,
+      type: Boolean,
+      default: true,
+    });
+
     game.settings.register(Constants.MODULE_NAME, "hit-animations", {
       name: game.i18n.localize(
         "diwako-cpred-additions.settings.hit-animations.name",
