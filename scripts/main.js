@@ -218,15 +218,17 @@ Hooks.on("createChatMessage", async function (message) {
     }
   }
 
-  ChatMessage.create(
-    {
-      speaker: message.speaker,
-      content: `<div class="cpr-block" style="padding:10px;background-color:${backgroundColor}">${chatMessage}</div>`,
-      type: message.type,
-      whisper: message.whisper,
-    },
-    { chatBubble: false },
-  );
+  if (game.settings.get(Constants.MODULE_NAME, "does-it-hit")) {
+    ChatMessage.create(
+      {
+        speaker: message.speaker,
+        content: `<div class="cpr-block" style="padding:10px;background-color:${backgroundColor}">${chatMessage}</div>`,
+        type: message.type,
+        whisper: message.whisper,
+      },
+      { chatBubble: false },
+    );
+  }
 });
 
 const api = {};
