@@ -56,16 +56,6 @@ The feature can be turned off by the GM, it is default enabled.
 
 **Make sure poor quality weapons have been configured as such, alternatively add the identifier `(Poor)` or language equivalent in its item name!**
 
-### Item Piles Module features
-
-[Items Piles](https://github.com/fantasycalendar/FoundryVTT-ItemPiles/) is great, I fully recommend that module, sadly it can break character sheets if you drop, store, or sell an upgraded item using an Item Piles functionality.
-
-With this, special handling of these upgraded items is added. The module will automatically delete the remnant upgrade items, even delete an item pile when an upgraded weapon was picked up and a remnant upgrade item was left behind. \
-However due to synchronization, there is a delay, so be patient when you see an upgrade item linger.\
-This can be disabled inside the module settings.
-
-If you do not run Item Piles, don't worry this module will do nothing then.
-
 ### DF Active Lights + Automated Animations support
 
 ![DF Lights example](images/dfLights.gif)
