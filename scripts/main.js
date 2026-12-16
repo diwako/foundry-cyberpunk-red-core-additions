@@ -122,11 +122,12 @@ Hooks.on("createChatMessage", async function (message) {
   let chatMessage = "";
   let backgroundColor = "var(--cpr-text-chat-failure, #b90202ff)";
   let targetActor = target.document?._actor || target.document?.actor;
+  const canEvade = targetActor?.system?.stats?.ref?.value >= 8;
 
   await Utils.waitForDiceSoNice(message);
 
   if (dv >= attackRoll) {
-    if (targetActor.system.stats.ref.value >= 8) {
+    if (canEvade) {
       chatMessage = game.i18n.format(
         "diwako-cpred-additions.message.missed.evade",
         messageReplaceMap,
@@ -160,7 +161,7 @@ Hooks.on("createChatMessage", async function (message) {
     }
   } else {
     backgroundColor = "var(--cpr-text-chat-success, #2d9f36)";
-    if (targetActor.system.stats.ref.value >= 8) {
+    if (canEvade) {
       chatMessage = game.i18n.format(
         "diwako-cpred-additions.message.hit.evade",
         messageReplaceMap,
