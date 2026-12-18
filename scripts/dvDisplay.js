@@ -12,8 +12,8 @@ export class DvDisplay {
     )
       return;
 
-    if (!this.dvDisplay.parent) {
-      this.addChild(this.dvDisplay);
+    if (this.dvDisplay.parent !== canvas.controls) {
+      canvas.controls.addChild(this.dvDisplay);
     }
     const token = canvas.tokens.controlled[0];
     if (!token || token == this) return;
@@ -97,8 +97,11 @@ export class DvDisplay {
 
     this.dvDisplay.addChild(text);
     if (position === "right")
-      this.dvDisplay.position.set(this.w + this.dvDisplay.width + 15, 0);
-    else this.dvDisplay.position.set(-15, 0);
+      this.dvDisplay.position.set(
+        this.x + this.w + this.dvDisplay.width + 15,
+        this.y,
+      );
+    else this.dvDisplay.position.set(this.x - 15, this.y);
 
     // empty constant
     SHOWN_WEAPONS.splice(0, SHOWN_WEAPONS.length);
@@ -106,11 +109,12 @@ export class DvDisplay {
 
   static clear() {
     this.dvDisplay?.removeChildren()?.forEach((display) => display.destroy());
+    this.dvDisplay?.parent?.removeChild(this.dvDisplay);
   }
 
   static async registerWrapper(wrapped, ...args) {
     await wrapped(...args);
-    this.dvDisplay = this.addChild(new PIXI.Container());
+    this.dvDisplay = new PIXI.Container();
     return this;
   }
 }
