@@ -158,6 +158,12 @@ async function getActor() {
 
   if (!actor) {
     actor = await createActor();
+    await actor.update({
+      ["system.derivedStats.hp"]: {
+        max: 10,
+        value: 10,
+      },
+    });
   }
 
   return actor;
@@ -248,12 +254,6 @@ async function createToken(name, height, width, position, hp) {
   width = Math.max(width, 0.5);
 
   const actor = await getActor();
-  await actor.update({
-    ["system.derivedStats.hp"]: {
-      max: hp,
-      value: hp,
-    },
-  });
 
   const data = await actor.getTokenDocument({
     x: 0,
@@ -264,6 +264,10 @@ async function createToken(name, height, width, position, hp) {
   let token = (await canvas.scene.createEmbeddedDocuments("Token", [data]))[0];
 
   const update = {
+    ["delta.system.derivedStats.hp"]: {
+      max: hp,
+      value: hp,
+    },
     _id: token._id,
     ["texture.scaleX"]: 1,
     ["texture.scaleY"]: height / width,
