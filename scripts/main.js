@@ -35,6 +35,10 @@ Hooks.on("controlToken", (token, _) => {
   canvas.tokens.get(token.id)?.clearDVDisplay();
 });
 
+Hooks.on("destroyToken", (token) =>
+  token.dvDisplay?.destroy({ children: true }),
+);
+
 // Check if an attack hits or not
 // Huge thanks to Zhell from the foundry discord for all the help
 Hooks.on("createChatMessage", async function (message) {
